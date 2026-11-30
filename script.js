@@ -382,6 +382,18 @@
     where.appendChild(el("div", { "class": "body" }, m));
   });
 
+  var criteria = document.getElementById("criteria");
+  [["Grounded", "It connects what the person said. It does not add motives, facts or feelings they did not express."],
+   ["Finds what is underneath", "It names a thread the person showed but had not put into words."],
+   ["One clear insight", "It makes one point the person can recognise."],
+   ["Keeps mixed feelings mixed", "It does not reduce a complicated feeling to a tidy one."],
+   ["No diagnosis or advice", "It points to the person's words and leaves the meaning to them."]].forEach(function (c) {
+    var row = el("div");
+    row.appendChild(el("div", { style: "font-weight: 600" }, c[0]));
+    row.appendChild(el("div", { style: "font-size: 15px; color: #6B6259" }, c[1]));
+    criteria.appendChild(row);
+  });
+
   var roadmap = document.getElementById("roadmap");
   [["1", "Refine the framework", "Use facilitated sessions to understand how people experience transitions, and adapt the card prompts."],
    ["2", "Extend the prototype", "Build on the early prototype of the guided interview, reflection and review, and add the Recommender."],

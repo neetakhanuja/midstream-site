@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
 
@@ -400,6 +400,40 @@
     </div>
   </section>
 
+  <section class="section" id="prototype">
+    <div class="wrap">
+      <p class="label">From the early prototype</p><div class="rule"></div>
+      <h2 style="margin-bottom: 12px">What a person sees.</h2>
+      <p class="body" style="margin: 0 0 36px; max-width: 720px">Screens from a test session. Robert is the made-up person from the example on this site, and his answers were written for testing.</p>
+      <div class="g3 shots">
+        <figure>
+          <a href="images/prototype/privacy.jpg" target="_blank" rel="noopener"><img class="shot" src="images/prototype/privacy.jpg" alt="Prototype screen: Hello, Robert. A choice between Keep private and Remember, then a Begin reflecting button."></a>
+          <figcaption><strong>1. Choose how words are kept.</strong> Before starting, the person decides whether Midstream stores their words or keeps only an abstract pattern.</figcaption>
+        </figure>
+        <figure>
+          <a href="images/prototype/question.jpg" target="_blank" rel="noopener"><img class="shot" src="images/prototype/question.jpg" alt="Prototype screen: Robert's earlier answers about the lawn service, then a new question with Share, Skip and Doesn't fit buttons."></a>
+          <figcaption><strong>2. One question at a time.</strong> Each question builds on the earlier answers. The person can answer, skip, or mark a question as not fitting.</figcaption>
+        </figure>
+        <figure>
+          <a href="images/prototype/noticed.jpg" target="_blank" rel="noopener"><img class="shot" src="images/prototype/noticed.jpg" alt="Prototype screen: What Midstream noticed, with a one-line reflection, Robert's own words quoted below it, and a question asking what fits and what he would change."></a>
+          <figcaption><strong>3. See what was noticed.</strong> The reflection sits next to the person's own words, and the person says what fits and what to change.</figcaption>
+        </figure>
+      </div>
+      <p class="note" style="margin: 28px 0 0; max-width: 760px">This is an early version. The reflection in screen 3 describes Robert in the third person and uses a word he never said (“independence”). Our review step flags reflections like this one, and we revise the system in response.</p>
+    </div>
+  </section>
+
+  <section class="section tinted">
+    <div class="wrap split" style="align-items: start">
+      <div>
+        <p class="label">How we review it</p><div class="rule"></div>
+        <h2 style="margin-bottom: 18px">Each reflection is checked against five criteria.</h2>
+        <p class="body" style="margin: 0">We test the prototype with made-up conversations. An AI reviewer and our team score each reflection on the same criteria. Where a reflection falls short, or where the AI reviewer and our team disagree, we revise the questions and the reflection step.</p>
+      </div>
+      <div class="rows" id="criteria"></div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap split" style="align-items: start">
       <div>
@@ -451,6 +485,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=10"></script>
+<script src="script.js?v=11"></script>
 </body>
 </html>
