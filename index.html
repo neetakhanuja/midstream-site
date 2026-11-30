@@ -404,7 +404,7 @@
     <div class="wrap">
       <p class="label">From the early prototype</p><div class="rule"></div>
       <h2 style="margin-bottom: 12px">What a person sees.</h2>
-      <p class="body" style="margin: 0 0 36px; max-width: 720px">Screens from a test session. Robert is the made-up person from the example on this site, and his answers were written for testing.</p>
+      <p class="body" style="margin: 0 0 36px; max-width: 720px">Screens from a test session. The prototype currently uses an off-the-shelf open model, run locally and guided by our method. Robert is the made-up person from the example on this site, and his answers were written for testing.</p>
       <div class="g3 shots">
         <figure>
           <a href="images/prototype/privacy.jpg" target="_blank" rel="noopener"><img class="shot" src="images/prototype/privacy.jpg" alt="Prototype screen: Hello, Robert. A choice between Keep private and Remember, then a Begin reflecting button."></a>
@@ -427,14 +427,14 @@
     <div class="wrap split" style="align-items: start">
       <div>
         <p class="label">How we improve it</p><div class="rule"></div>
-        <h2 style="margin-bottom: 18px">Each reflection is checked against five criteria.</h2>
-        <p class="body" style="margin: 0 0 24px">We test the prototype with made-up conversations, scored by an AI reviewer and by our team.</p>
+        <h2 style="margin-bottom: 18px">From reviewed examples to a model of our own.</h2>
+        <p class="body" style="margin: 0 0 24px">Each reflection is scored on the five criteria. The examples that pass become the data for training our own model.</p>
         <ol class="loop">
-          <li>Our team and the AI reviewer score the same reflections.</li>
-          <li>Where the AI reviewer's scores differ from ours, we adjust it until they agree.</li>
-          <li>The AI reviewer then checks many more conversations than we could by hand.</li>
-          <li>What it finds guides changes to the interview questions and the reflections.</li>
-          <li>Then we test with real people.</li>
+          <li>We generate practice conversations. A model plays a range of made-up people, and our method drives the questions and reflections.</li>
+          <li>Our team and an AI reviewer score each reflection on the five criteria. Where the AI reviewer's scores differ from ours, we adjust it.</li>
+          <li>We keep the good examples, and fix or cut the rest.</li>
+          <li>We fine-tune an open model on the curated examples. We will own the model, and it can run privately.</li>
+          <li>We test with real people from a range of backgrounds. Their rated sessions improve the model further.</li>
         </ol>
       </div>
       <div class="rows" id="criteria"></div>
@@ -492,6 +492,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=12"></script>
+<script src="script.js?v=13"></script>
 </body>
 </html>

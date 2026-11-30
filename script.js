@@ -396,9 +396,9 @@
 
   var roadmap = document.getElementById("roadmap");
   [["1", "Refine the framework", "Use facilitated sessions to understand how people experience transitions, and adapt the card prompts."],
-   ["2", "Extend the prototype", "Build on the early prototype of the guided interview, reflection and review. Calibrate the AI reviewer against our own scores and use it to improve the questions. Add the Recommender."],
-   ["3", "Train the purpose-built model", "Train a model on reflection research and the card-based method, able to run privately."],
-   ["4", "Test and evaluate", "Test with people from a range of backgrounds for usefulness, accuracy of reflections, burden and possible harm. Learn who would use and pay for it."]].forEach(function (r) {
+   ["2", "Extend the prototype", "Build on the early prototype of the guided interview, reflection and review. Generate and review practice conversations to build a curated set of examples. Add the Recommender."],
+   ["3", "Train the purpose-built model", "Fine-tune an open model on the curated examples. We will own the model, and it can run privately."],
+   ["4", "Test and evaluate", "Test with people from a range of backgrounds for usefulness, accuracy of reflections, burden and possible harm. Their rated sessions improve the model. Learn who would use and pay for it."]].forEach(function (r) {
     var row = el("div", { style: "display: flex; gap: 16px; align-items: flex-start" });
     row.appendChild(el("div", { "class": "dot", style: "border-radius: 17px; background: #FFF; border: 1px solid #D9CEBF" }, r[0]));
     var t = el("div");
