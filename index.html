@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 
@@ -31,7 +31,7 @@
 <div class="tab" id="tab-overview">
   <section class="wrap" style="padding-top: 56px; padding-bottom: 24px">
     <h1 style="max-width: 900px">A life change rarely changes one thing.<br><em style="color: #4A5A62">Midstream helps people see what else it touches.</em></h1>
-    <p class="lead" style="margin: 28px 0 0; max-width: 660px">A proposed AI-supported reflection system for people going through a major life change. It offers structured conversations over several weeks, interpretations the person reviews, and next steps they choose.</p>
+    <p class="lead" style="margin: 28px 0 0; max-width: 660px">Midstream is a guided-reflection tool for people going through a major life change. It asks one thoughtful question at a time, drawn from a research-based card deck, and reflects back patterns in the person’s own words: the connections underneath what they said. The person decides what those patterns mean.</p>
   </section>
 
   <section aria-label="Robert's complaint and the nine currents underneath it" style="padding-top: 24px">
@@ -64,28 +64,27 @@
           </div>
         </div>
       </div>
-      <p class="note" style="margin: 28px 0 0">A proposed system, informed by research with older adults. Not yet built or evaluated.</p>
+      <p class="note" style="margin: 28px 0 0">An early working prototype, grounded in research with older adults. In active development.</p>
     </div>
   </section>
 
   <section class="section tinted">
-    <div class="wrap">
-      <p class="label">How someone would use it</p><div class="rule"></div>
-      <h2 style="margin-bottom: 32px; max-width: 680px">From a life change to a personal Transition Map.</h2>
-      <div class="g3" style="gap: 20px" id="journey-preview"></div>
-      <button type="button" class="btn" data-go="how" style="margin-top: 32px">Follow Robert’s journey →</button>
+    <div class="wrap split" style="align-items: start">
+      <div>
+        <p class="label">What it does</p><div class="rule"></div>
+        <h2 style="margin-bottom: 18px">Surfacing what sits underneath.</h2>
+        <p class="body" style="margin: 0">A change in one part of life quietly reaches into others. A complaint about a lawn can be about no longer feeling useful. Midstream is built to surface what sits underneath by connecting what the person actually said, without guessing.</p>
+      </div>
+      <div class="rows" id="does"></div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <p class="label">The model</p><div class="rule"></div>
-      <h2 style="margin-bottom: 32px; max-width: 680px">Three AI-supported functions, with the person in control.</h2>
-      <div class="flow" id="flow"></div>
-      <div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center">
-        <button type="button" class="textlink" data-go="model">How the model works →</button>
-        <span class="note">Planned architecture. Not yet implemented or validated.</span>
-      </div>
+      <p class="label">How someone would use it</p><div class="rule"></div>
+      <h2 style="margin-bottom: 32px; max-width: 680px">From a life change to a personal Transition Map.</h2>
+      <div class="g3" style="gap: 20px" id="journey-preview"></div>
+      <button type="button" class="btn" data-go="how" style="margin-top: 32px">Follow Robert’s journey →</button>
     </div>
   </section>
 
@@ -101,10 +100,22 @@
     </div>
   </section>
 
-  <section>
+  <section class="section">
+    <div class="wrap">
+      <p class="label">The model</p><div class="rule"></div>
+      <h2 style="margin-bottom: 32px; max-width: 680px">Three AI-supported functions, with the person in control.</h2>
+      <div class="flow" id="flow"></div>
+      <div style="margin-top: 22px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center">
+        <button type="button" class="textlink" data-go="model">How the model works →</button>
+        <span class="note">An early prototype covers the guided interview, the reflection and the review step. Not yet formally evaluated.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tinted">
     <div style="max-width: 720px; margin: 0 auto; padding: 72px 24px; text-align: center">
       <h2 style="font-size: 36px; margin-bottom: 12px">Help shape Midstream.</h2>
-      <p class="body" style="margin: 0 0 24px">Midstream is in development. Find out how it is being developed and how to take part.</p>
+      <p class="body" style="margin: 0 0 24px">Midstream is in development. If you work in reflection, aging, transitions or applied AI, or would like to try it as it grows, get in touch.</p>
       <button type="button" class="btn" data-go="participate">Participate →</button>
     </div>
   </section>
@@ -267,10 +278,27 @@
     <p class="label">The model</p><div class="rule"></div>
     <h1 style="font-size: clamp(36px, 5vw, 50px); max-width: 780px; margin-bottom: 18px">Three AI-supported functions, with the person in control.</h1>
     <p class="lead" style="margin: 0 0 14px; max-width: 700px">Midstream combines a research-derived framework with three proposed functions. The person reviews every interpretation before anything is recommended.</p>
-    <p class="note" style="margin: 0">Planned architecture. None of the functions has been implemented or validated.</p>
+    <p class="note" style="margin: 0">An early prototype includes the guided interview, the reflection and the person’s review. The Recommender and the purpose-built model are in development. Nothing has been formally evaluated.</p>
   </section>
 
   <section class="section tinted">
+    <div class="wrap split" style="align-items: start">
+      <div>
+        <p class="label">Connect, don’t invent</p><div class="rule"></div>
+        <h2 style="margin-bottom: 18px">Reflecting back only what was said.</h2>
+        <p class="body" style="margin: 0 0 16px">Midstream is built to reflect back only what a person has expressed. Each pattern is drawn from their own words, and they check it before it counts.</p>
+        <p class="body" style="margin: 0">That restraint is the point. For someone thinking through something tender, a confident wrong reading does real harm. A careful, grounded one earns trust.</p>
+      </div>
+      <div>
+        <p class="label">How it is built</p><div class="rule"></div>
+        <h2 style="margin-bottom: 18px">A model shaped by reflection research.</h2>
+        <p class="body" style="margin: 0 0 16px">Midstream is not meant to be a wrapper around a general chatbot. We are building a model trained on reflection research and our card-based reflection method, so the way it listens and connects is shaped by that work.</p>
+        <p class="body" style="margin: 0">The aim is a tool that does one thing well, reflecting with people through change, and that can run privately, keeping personal reflections out of a general AI provider’s hands.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap">
       <p class="label">The workflow</p><div class="rule"></div>
       <h2 style="margin-bottom: 32px; max-width: 680px">Interviewer, Analyzer, the person’s review, Recommender.</h2>
@@ -278,7 +306,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section tinted">
     <div class="wrap">
       <p class="label">What the design depends on</p><div class="rule"></div>
       <h2 style="margin-bottom: 32px; max-width: 680px">Structure, context, uncertainty and agency.</h2>
@@ -286,7 +314,7 @@
     </div>
   </section>
 
-  <section class="section tinted">
+  <section class="section">
     <div class="wrap">
       <p class="label">Our commitments</p><div class="rule"></div>
       <h2 style="margin-bottom: 28px">What Midstream will not do.</h2>
@@ -359,10 +387,20 @@
   <section class="wrap" style="padding-top: 48px; padding-bottom: 56px">
     <p class="label">Participate</p><div class="rule"></div>
     <h1 style="font-size: clamp(36px, 5vw, 50px); max-width: 760px; margin-bottom: 18px">Midstream is in development.</h1>
-    <p class="lead" style="margin: 0; max-width: 680px">We are developing the framework and the conversation design. No pilot has been run, and no AI service is available yet.</p>
+    <p class="lead" style="margin: 0; max-width: 680px">An early working prototype exists. We are developing the purpose-built model and preparing to test with people from a range of backgrounds.</p>
   </section>
 
   <section class="section tinted">
+    <div class="wrap split" style="align-items: start">
+      <div>
+        <p class="label">Where it is</p><div class="rule"></div>
+        <h2>An early prototype, in development.</h2>
+      </div>
+      <div class="rows" id="where"></div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap split" style="align-items: start">
       <div>
         <p class="label">The plan</p><div class="rule"></div>
@@ -372,18 +410,18 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section tinted">
     <div class="wrap split" style="align-items: start">
       <div>
         <p class="label">Facilitated sessions</p><div class="rule"></div>
         <h2 style="margin-bottom: 18px">Workshops as a research method.</h2>
-        <p class="body" style="margin: 0">Before anything is automated, human facilitators may enact parts of the workflow with small groups and individuals. These sessions are how Midstream is developed. They are not the product.</p>
+        <p class="body" style="margin: 0">Alongside the prototype, human facilitators may enact parts of the workflow with small groups and individuals. These sessions are how Midstream is developed. They are not the product.</p>
       </div>
       <div class="rows" id="methods"></div>
     </div>
   </section>
 
-  <section class="section tinted">
+  <section class="section">
     <div class="wrap split" style="align-items: start">
       <div>
         <p class="label">A separate exploration</p><div class="rule"></div>
@@ -395,10 +433,10 @@
     </div>
   </section>
 
-  <section id="contact">
+  <section id="contact" class="tinted">
     <div style="max-width: 720px; margin: 0 auto; padding: 72px 24px; text-align: center">
       <h2 style="font-size: 36px; margin-bottom: 12px">Get involved.</h2>
-      <p class="body" style="margin: 0 0 24px">If you are going through a life transition and would like to take part in future research sessions, or you are a researcher or potential collaborator, we would like to hear from you.</p>
+      <p class="body" style="margin: 0 0 24px">Midstream is in development. If you work in reflection, aging, transitions or applied AI, or would like to try it as it grows, get in touch.</p>
       <a class="btn" href="mailto:neetakhanuja@gmail.com">Write to neetakhanuja@gmail.com</a>
     </div>
   </section>
@@ -408,11 +446,11 @@
 
 <footer class="site">
   <div class="wrap">
-    <div>Midstream · a proposed system in development · 2026</div>
+    <div>Midstream · an early prototype in development · 2026</div>
     <div>Supports reflection and decisions. It is not therapy and does not diagnose.</div>
   </div>
 </footer>
 
-<script src="script.js?v=9"></script>
+<script src="script.js?v=10"></script>
 </body>
 </html>

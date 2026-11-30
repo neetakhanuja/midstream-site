@@ -111,6 +111,14 @@
   }
   select("agency");
 
+  var does = document.getElementById("does");
+  ["It asks one question at a time, each adapted from a reflection card to the person’s own situation.",
+   "It reaches across several aspects of life, because a transition usually does.",
+   "It reflects back a pattern the person may not have put into words, drawn only from what they said.",
+   "The person reviews, corrects and decides what matters."].forEach(function (m) {
+    does.appendChild(el("div", { "class": "body" }, m));
+  });
+
   /* ---------- journey preview (overview) ---------- */
   var STAGES = [
     ["Begin with a life change", "Choose or describe the change, and learn how the process works."],
@@ -367,11 +375,18 @@
   });
 
   /* ---------- participate ---------- */
+  var where = document.getElementById("where");
+  ["An early working prototype exists: the guided interview, the reflection, and a review step that keeps the person in control.",
+   "We are developing the purpose-built model and preparing to test with people from a range of backgrounds.",
+   "Not yet publicly launched or formally evaluated."].forEach(function (m) {
+    where.appendChild(el("div", { "class": "body" }, m));
+  });
+
   var roadmap = document.getElementById("roadmap");
   [["1", "Refine the framework", "Use facilitated sessions to understand how people experience transitions, and adapt the card prompts."],
-   ["2", "Prototype the conversation flow", "Human facilitators enact the Interviewer and Analyzer roles, to test the structure and the interpretations before anything is automated."],
-   ["3", "Customer discovery", "Learn who would use Midstream, in which transitions, and who would pay for it."],
-   ["4", "Build and evaluate", "Prototype the three functions and evaluate usefulness, accuracy of interpretations, burden and possible harm."]].forEach(function (r) {
+   ["2", "Extend the prototype", "Build on the early prototype of the guided interview, reflection and review, and add the Recommender."],
+   ["3", "Train the purpose-built model", "Train a model on reflection research and the card-based method, able to run privately."],
+   ["4", "Test and evaluate", "Test with people from a range of backgrounds for usefulness, accuracy of reflections, burden and possible harm. Learn who would use and pay for it."]].forEach(function (r) {
     var row = el("div", { style: "display: flex; gap: 16px; align-items: flex-start" });
     row.appendChild(el("div", { "class": "dot", style: "border-radius: 17px; background: #FFF; border: 1px solid #D9CEBF" }, r[0]));
     var t = el("div");
