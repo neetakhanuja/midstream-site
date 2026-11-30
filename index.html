@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 
@@ -306,7 +306,67 @@
     </div>
   </section>
 
-  <section class="section tinted">
+  <section class="section tinted" id="building">
+    <div class="wrap">
+      <p class="label">Work in progress</p><div class="rule"></div>
+      <h2 style="margin-bottom: 12px; max-width: 760px">What we have built so far.</h2>
+      <p class="body" style="margin: 0 0 36px; max-width: 720px">Midstream is not finished. These screens come from our test version. Robert is the made-up person from the example on this site, and his answers were written for testing.</p>
+      <div class="g3 shots">
+        <figure>
+          <span class="status">Test version</span>
+          <a href="images/prototype/question.jpg" target="_blank" rel="noopener"><img class="shot" src="images/prototype/question.jpg" alt="Interviewer screen: Robert's earlier answers about the lawn service, then a new question with Share, Skip and Doesn't fit buttons."></a>
+          <figcaption><strong>Interviewer</strong>Asks one question at a time, adapted from a research-based card and from what the person has already said. The person can answer, skip, or say a question doesn't fit.</figcaption>
+        </figure>
+        <figure>
+          <span class="status">Test version</span>
+          <a href="images/prototype/noticed.jpg" target="_blank" rel="noopener"><img class="shot" src="images/prototype/noticed.jpg" alt="Analyzer screen: What Midstream noticed, with a one-line reflection, Robert's own words quoted below it, and a question asking what fits and what he would change."></a>
+          <figcaption><strong>Analyzer</strong>When the person asks, it reflects back one pattern and shows the words it came from. The person says what fits and what to change. Here it still calls Robert “they” and adds “independence”, a word he never used. Training is meant to fix errors like these.</figcaption>
+        </figure>
+        <figure>
+          <span class="status todo">Not built yet</span>
+          <div class="shot placeholder"><span>Recommender</span></div>
+          <figcaption><strong>Recommender</strong>Will suggest a next step, based only on reflections the person has reviewed and kept.</figcaption>
+        </figure>
+      </div>
+      <div class="split" style="margin-top: 56px; gap: 40px">
+        <a href="images/prototype/privacy.jpg" target="_blank" rel="noopener"><img class="shot" src="images/prototype/privacy.jpg" alt="Test version screen: Hello, Robert. A choice between Keep private and Remember, then a Begin reflecting button."></a>
+        <div>
+          <h3 class="serif" style="font-size: 24px; margin: 0 0 10px; font-weight: 400">Memory, chosen each time.</h3>
+          <p class="body" style="margin: 0">Before each reflection, the person chooses. Keep private stores only an abstract pattern that quietly shapes later questions. Remember saves their words and patterns so they can be shown again next time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="training">
+    <div class="wrap">
+      <p class="label">How we train it</p><div class="rule"></div>
+      <h2 style="margin-bottom: 12px; max-width: 760px">A reviewer model, checked against our own ratings.</h2>
+      <p class="body" style="margin: 0 0 36px; max-width: 720px">The test version runs on an off-the-shelf open model on our own computer, guided by our card method. We are turning it into a model of our own in these steps.</p>
+      <div class="g4 steps" id="train-steps"></div>
+      <div id="review-shot"></div>
+    </div>
+  </section>
+
+  <section class="section tinted" id="rubric">
+    <div class="wrap">
+      <p class="label">The rubric</p><div class="rule"></div>
+      <h2 style="margin-bottom: 12px; max-width: 760px">What the reviewer and we score, from 1 to 10.</h2>
+      <p class="body" style="margin: 0 0 36px; max-width: 720px">The rubric is a working document. We change it when our ratings show the reviewer is judging the wrong thing.</p>
+      <div class="g2">
+        <div>
+          <h3 class="serif" style="font-size: 24px; margin: 0 0 14px; font-weight: 400">The interview</h3>
+          <div class="rows" id="rubric-interview"></div>
+        </div>
+        <div>
+          <h3 class="serif" style="font-size: 24px; margin: 0 0 14px; font-weight: 400">The reflection</h3>
+          <div class="rows" id="rubric-reflection"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap">
       <p class="label">What the design depends on</p><div class="rule"></div>
       <h2 style="margin-bottom: 32px; max-width: 680px">Structure, context, uncertainty and agency.</h2>
@@ -314,7 +374,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section tinted">
     <div class="wrap">
       <p class="label">Our commitments</p><div class="rule"></div>
       <h2 style="margin-bottom: 28px">What Midstream will not do.</h2>
@@ -394,50 +454,10 @@
     <div class="wrap split" style="align-items: start">
       <div>
         <p class="label">Where it is</p><div class="rule"></div>
-        <h2>An early prototype, in development.</h2>
+        <h2 style="margin-bottom: 18px">An early prototype, in development.</h2>
+        <button type="button" class="textlink" data-go="model" data-scroll="building">See how we are building it →</button>
       </div>
       <div class="rows" id="where"></div>
-    </div>
-  </section>
-
-  <section class="section" id="prototype">
-    <div class="wrap">
-      <p class="label">From the early prototype</p><div class="rule"></div>
-      <h2 style="margin-bottom: 12px">What a person sees.</h2>
-      <p class="body" style="margin: 0 0 36px; max-width: 720px">Screens from a test session. The prototype currently uses an off-the-shelf open model, run locally and guided by our method. Robert is the made-up person from the example on this site, and his answers were written for testing.</p>
-      <div class="g3 shots">
-        <figure>
-          <a href="images/prototype/privacy.jpg" target="_blank" rel="noopener"><img class="shot" src="images/prototype/privacy.jpg" alt="Prototype screen: Hello, Robert. A choice between Keep private and Remember, then a Begin reflecting button."></a>
-          <figcaption><strong>1. Choose how words are kept.</strong> Before starting, the person decides whether Midstream stores their words or keeps only an abstract pattern.</figcaption>
-        </figure>
-        <figure>
-          <a href="images/prototype/question.jpg" target="_blank" rel="noopener"><img class="shot" src="images/prototype/question.jpg" alt="Prototype screen: Robert's earlier answers about the lawn service, then a new question with Share, Skip and Doesn't fit buttons."></a>
-          <figcaption><strong>2. One question at a time.</strong> Each question builds on the earlier answers. The person can answer, skip, or mark a question as not fitting.</figcaption>
-        </figure>
-        <figure>
-          <a href="images/prototype/noticed.jpg" target="_blank" rel="noopener"><img class="shot" src="images/prototype/noticed.jpg" alt="Prototype screen: What Midstream noticed, with a one-line reflection, Robert's own words quoted below it, and a question asking what fits and what he would change."></a>
-          <figcaption><strong>3. See what was noticed.</strong> The reflection sits next to the person's own words, and the person says what fits and what to change.</figcaption>
-        </figure>
-      </div>
-      <p class="note" style="margin: 28px 0 0; max-width: 760px">This is an early version. The reflection in screen 3 describes Robert in the third person and uses a word he never said (“independence”). The review criteria below are designed to catch errors like these.</p>
-    </div>
-  </section>
-
-  <section class="section tinted">
-    <div class="wrap split" style="align-items: start">
-      <div>
-        <p class="label">How we improve it</p><div class="rule"></div>
-        <h2 style="margin-bottom: 18px">From reviewed examples to a model of our own.</h2>
-        <p class="body" style="margin: 0 0 24px">Each reflection is scored on the five criteria. The examples that pass become the data for training our own model.</p>
-        <ol class="loop">
-          <li>We generate practice conversations. A model plays a range of made-up people, and our method drives the questions and reflections.</li>
-          <li>Our team and an AI reviewer score each reflection on the five criteria. Where the AI reviewer's scores differ from ours, we adjust it.</li>
-          <li>We keep the good examples, and fix or cut the rest.</li>
-          <li>We fine-tune an open model on the curated examples. We will own the model, and it can run privately.</li>
-          <li>We test with real people from a range of backgrounds. Their rated sessions improve the model further.</li>
-        </ol>
-      </div>
-      <div class="rows" id="criteria"></div>
     </div>
   </section>
 
@@ -492,6 +512,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=13"></script>
+<script src="script.js?v=14"></script>
 </body>
 </html>

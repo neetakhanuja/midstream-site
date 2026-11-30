@@ -382,17 +382,44 @@
     where.appendChild(el("div", { "class": "body" }, m));
   });
 
-  var criteria = document.getElementById("criteria");
-  [["Grounded", "It connects what the person said. It does not add motives, facts or feelings they did not express."],
-   ["Finds what is underneath", "It names a thread the person showed but had not put into words."],
-   ["One clear insight", "It makes one point the person can recognise."],
-   ["Keeps mixed feelings mixed", "It does not reduce a complicated feeling to a tidy one."],
-   ["No diagnosis or advice", "It points to the person's words and leaves the meaning to them."]].forEach(function (c) {
-    var row = el("div");
-    row.appendChild(el("div", { style: "font-weight: 600" }, c[0]));
-    row.appendChild(el("div", { style: "font-size: 15px; color: #6B6259" }, c[1]));
-    criteria.appendChild(row);
+  /* ---------- model: training steps and rubric ---------- */
+  var steps = document.getElementById("train-steps");
+  [["Test version", "The Interviewer and Analyzer run on an off-the-shelf open model, guided by our card method."],
+   ["Practice sessions", "Another model plays made-up people going through a change, like Robert, and answers the Interviewer."],
+   ["AI reviewer scores", "A reviewer model scores each interview and each reflection from 1 to 10 against the rubric below."],
+   ["We score the same sessions", "Where our scores and the reviewer's differ, we adjust the rubric and the reviewer until it judges the way we do."],
+   ["Curate", "The adjusted reviewer scores many more sessions. We keep the strong ones and fix or cut the rest."],
+   ["Fine-tune our own model", "We fine-tune an open model on the curated sessions. It becomes our own Interviewer and Analyzer, and it can run privately."],
+   ["Test with people", "People from a range of backgrounds use it and rate it. Their ratings improve it further."]].forEach(function (st, i) {
+    var b = el("div", { "class": "box" + (i === 3 ? " hl" : "") });
+    b.appendChild(el("div", { "class": "stepno" }, String(i + 1)));
+    b.appendChild(el("div", { style: "font-weight: 600; margin: 10px 0 4px" }, st[0]));
+    b.appendChild(el("div", { style: "font-size: 15px; color: #6B6259; line-height: 1.5" }, st[1]));
+    steps.appendChild(b);
   });
+
+  function rubric(id, items) {
+    var box = document.getElementById(id);
+    items.forEach(function (c) {
+      var row = el("div");
+      row.appendChild(el("div", { style: "font-weight: 600" }, c[0]));
+      row.appendChild(el("div", { style: "font-size: 15px; color: #6B6259" }, c[1]));
+      box.appendChild(row);
+    });
+  }
+  rubric("rubric-interview", [
+    ["No echoing", "It never restates the person's answer back as a question. Each question opens something new."],
+    ["Adapted to the person", "Questions fit this person's situation and words. A generic follow-up such as “what do you mean by that?” counts as a miss."],
+    ["Card-guided", "Questions draw on the theme of a research-based card, adapted and never read out word for word."],
+    ["Covers several aspects", "Across the session, questions reach several areas of life and do not circle one."],
+    ["Goes underneath", "Questions move from what was said toward what sits under it, so the person notices something new."],
+    ["Questions without a card", "When a question is asked without a card, it is still purposeful and grounded in what the person said."]]);
+  rubric("rubric-reflection", [
+    ["Grounded", "It is supported by what the person said. It does not invent motives, traits or facts."],
+    ["Finds what is underneath", "It names a thread the person showed across answers but had not put into words. A summary does not count."],
+    ["One sharp insight", "It names one clear thing in one sentence."],
+    ["No flattening", "It does not collapse a mixed feeling into one tidy word, such as reducing a torn account to “guilt”."],
+    ["No diagnosis or advice", "It points at the person's words and lets them judge the meaning."]]);
 
   var roadmap = document.getElementById("roadmap");
   [["1", "Refine the framework", "Use facilitated sessions to understand how people experience transitions, and adapt the card prompts."],
