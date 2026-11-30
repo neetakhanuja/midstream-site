@@ -396,7 +396,7 @@
 
   var roadmap = document.getElementById("roadmap");
   [["1", "Refine the framework", "Use facilitated sessions to understand how people experience transitions, and adapt the card prompts."],
-   ["2", "Extend the prototype", "Build on the early prototype of the guided interview, reflection and review, and add the Recommender."],
+   ["2", "Extend the prototype", "Build on the early prototype of the guided interview, reflection and review. Calibrate the AI reviewer against our own scores and use it to improve the questions. Add the Recommender."],
    ["3", "Train the purpose-built model", "Train a model on reflection research and the card-based method, able to run privately."],
    ["4", "Test and evaluate", "Test with people from a range of backgrounds for usefulness, accuracy of reflections, burden and possible harm. Learn who would use and pay for it."]].forEach(function (r) {
     var row = el("div", { style: "display: flex; gap: 16px; align-items: flex-start" });

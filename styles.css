@@ -127,3 +127,6 @@ footer.site .wrap { padding-top: 28px; padding-bottom: 28px; display: flex; flex
 .shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 18px rgba(30, 43, 51, 0.08); }
 .shots figcaption { font-size: 15px; color: var(--muted); margin-top: 14px; line-height: 1.5; }
 .shots figcaption strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 2px; }
+.loop { margin: 0; padding: 0; list-style: none; counter-reset: loop; border-top: 1px solid #E2D9CC; }
+.loop li { counter-increment: loop; display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid #E2D9CC; font-size: 16px; color: var(--body); line-height: 1.5; }
+.loop li::before { content: counter(loop); flex: 0 0 26px; height: 26px; border-radius: 13px; border: 1px solid #D9CEBF; background: #FFF; font-size: 13px; display: flex; align-items: center; justify-content: center; color: var(--text); margin-top: 1px; }
