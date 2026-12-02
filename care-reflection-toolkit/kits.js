@@ -127,7 +127,6 @@
    ["emotions", "emotions", "Do you trust your inner self? And which emotion feels the clearest to you today?"]].forEach(function (c) {
     var d = el("div");
     d.appendChild(el("img", { src: "images/spa/" + c[0] + ".png", alt: c[1] + " card" }));
-    d.appendChild(el("div", { "class": "as" }, c[1]));
     d.appendChild(el("div", { "class": "pr" }, c[2]));
     spa.appendChild(d);
   });
