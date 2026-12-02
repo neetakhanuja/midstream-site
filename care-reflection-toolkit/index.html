@@ -4,24 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Care Reflection Kits · a research proposal for palliative care</title>
-<meta name="description" content="A research proposal: designing and testing care reflection kits that support communication between people living with serious illness, their families and their care teams.">
+<title>Care Reflection Kits</title>
+<meta name="description" content="Designing material artifacts to support communication in palliative care.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=10">
 <style>
-  .phase { border-top: 2px solid var(--ink); padding-top: 16px; }
-  .phase .when { font-size: 12px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
-  .rq { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid #E2D9CC; }
-  .rq .num { font-family: var(--serif); font-size: 26px; line-height: 1.1; }
-  .prior { display: flex; flex-direction: column; gap: 14px; }
-  .prior img { display: block; width: 100%; height: 300px; object-fit: contain; background: #FFF; border: 1px solid var(--line); }
-  .facts { margin: 0; padding: 0; list-style: none; }
-  .facts li { padding: 8px 0; border-top: 1px solid #E2D9CC; font-size: 15px; color: #4A433C; line-height: 1.5; }
-  .basedon { font-size: 13px; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 14px; }
-  .cardrow { display: flex; gap: 10px; justify-content: center; align-items: center; background: #FFF; border: 1px solid var(--line); height: 300px; }
-  .cardrow img { width: 30%; max-width: 150px; height: auto; }
+  .pull { font-family: var(--serif); font-style: italic; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; max-width: 820px; margin: 0; }
+  .pull-by { font-size: 14px; color: var(--muted); margin-top: 12px; }
+  .ph { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #FFF; }
+  .ph.fill { height: 100%; object-fit: cover; }
+  .stats { display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid #E2D9CC; border-bottom: 1px solid #E2D9CC; margin: 0 0 32px; }
+  .stat { flex: 1 1 150px; padding: 18px 16px 18px 0; }
+  .stat .n { font-family: var(--serif); font-size: 34px; line-height: 1; }
+  .stat .t { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .mosaic { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px; }
+  .mosaic .tall { grid-row: span 2; }
+  .mosaic figure { display: flex; flex-direction: column; }
+  .mosaic .tall img { flex: 1; min-height: 0; }
+  .cap { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .ref { font-size: 14px; color: var(--muted); margin: 20px 0 0; }
+  .probewrap { display: grid; grid-template-columns: 1fr 2fr; gap: 28px; align-items: center; }
+  .collage { display: block; width: 100%; height: auto; }
+  .cardstack { display: flex; flex-direction: column; gap: 8px; }
+  .cardstack img { display: block; width: 100%; max-width: 460px; height: auto; }
+  .spa { gap: 0 24px; margin-top: 20px; }
+  .spa > div { border-top: 1px solid #E2D9CC; padding: 12px 0; }
+  .spa .as { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .spa .pr { font-size: 15px; line-height: 1.5; color: #4A433C; }
+  .cardimgs img { display: block; width: 100%; height: auto; }
+  .cex { display: grid; grid-template-columns: 170px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid #E2D9CC; }
+  .cex .nm { font-family: var(--serif); font-size: 19px; line-height: 1.25; }
+  .cex .as { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+  .cex .pr { font-size: 15px; line-height: 1.5; color: #4A433C; }
+  @media (max-width: 760px) { .probewrap, .cardimgs { grid-template-columns: 1fr; } }
+  .tiles { gap: 12px; max-width: 920px; margin: 0 auto; }
+  .tiles img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .tiles img.collage { object-fit: contain; }
+  .qrow { display: grid; grid-template-columns: 260px 1fr 1fr; gap: 24px; }
+  .qrow .k { font-family: var(--serif); font-size: 21px; line-height: 1.25; }
+  .qrow .v { font-size: 15px; line-height: 1.5; color: #4A433C; }
+  .qrow .v b { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+  .question { font-family: var(--serif); font-size: clamp(28px, 3.6vw, 40px); line-height: 1.25; max-width: 900px; margin: 0 auto; text-align: center; }
+  @media (max-width: 760px) { .qrow { grid-template-columns: 1fr; gap: 6px; } }
 </style>
 </head>
 <body>
@@ -29,273 +55,107 @@
 <header class="site wrap">
   <button type="button" class="brand" data-go="overview">Care Reflection Kits</button>
   <nav class="tabs" aria-label="Main">
-    <button type="button" data-go="overview">Proposal</button>
-    <button type="button" data-go="toolkit">The Proposed Kit</button>
-    <button type="button" data-go="pilot">Study Plan</button>
-    <a class="btn" href="#contact" data-go="overview" data-scroll="contact">Contact</a>
+    <button type="button" data-go="overview">Overview</button>
+    <button type="button" data-go="materials">Reflection Materials</button>
+    <button type="button" data-go="kits">Care Reflection Kits</button>
   </nav>
 </header>
 <svg class="band" id="band" aria-hidden="true" viewBox="0 0 1200 22" preserveAspectRatio="none"></svg>
 
 <main>
 
-<!-- PROPOSAL -->
 <div class="tab" id="tab-overview">
-  <section class="wrap" style="padding-top: 56px; padding-bottom: 56px">
-    <p class="label">Research proposal · in development</p>
-    <h1 style="max-width: 940px">Care reflection kits to support communication in palliative care.</h1>
-    <p class="lead" style="margin: 28px 0 0; max-width: 740px">This project proposes to design and test care reflection kits: printed materials that help a person living with a serious illness reflect on what the illness is changing in their life, and share it with their family and care team.</p>
-  </section>
-
-  <section class="section tinted">
-    <div class="wrap split" style="align-items: start">
-      <div>
-        <p class="label">The problem</p><div class="rule"></div>
-        <h2 style="margin-bottom: 18px">What an illness changes in daily life is often left unsaid.</h2>
-      </div>
-      <div class="body">
-        <p style="margin: 0 0 16px">Conversations about serious illness tend to focus on treatment and medical decisions. Changes to a person’s roles, routines, independence, relationships and sense of self are harder to name. Family members and clinicians often see only the surface: a complaint, a refusal of help, a change in mood.</p>
-        <p style="margin: 0 0 16px">Palliative care teams put great care into how they talk with people about living with serious illness. Resources such as The Conversation Project, the What Matters to Me Workbook, the Go Wish cards and the Serious Illness Conversation Guide support conversations about goals and wishes for care.</p>
-        <p style="margin: 0">This project focuses on an earlier step: helping a person reflect on everyday changes and put them into words, so that they can share them with the people who care for them.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap split" style="align-items: start">
-      <div>
-        <p class="label">Research questions</p><div class="rule"></div>
-        <h2>What the study asks.</h2>
-      </div>
-      <div id="rqs"></div>
-    </div>
-  </section>
-
-  <section aria-label="Illustrative scenario: Elena" class="tinted" style="padding-top: 56px">
-    <div class="wrap" style="padding-bottom: 8px">
-      <p class="label">Illustrative scenario</p><div class="rule"></div>
-      <p class="body" style="margin: 0; max-width: 720px">A single complaint can reflect several concerns. Elena is a fictional example, used to show what a care reflection kit would try to surface.</p>
+  <section style="padding-top: 64px">
+    <div class="wrap" style="padding-bottom: 40px">
+      <p class="label">A research idea</p>
+      <h1 style="max-width: 920px; margin-bottom: 36px">Exploring how reflection kits could support communication in palliative care.</h1>
+      <p class="pull">“Medicine must find new language to discuss and destigmatize this experience.”</p>
+      <p class="pull-by">Sunita Puri, <em>That Good Night: Life and Medicine in the Eleventh Hour</em> (2019)</p>
     </div>
     <div class="river">
       <div class="wrap" style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
         <div class="quote" style="font-size: clamp(30px, 4.5vw, 44px); line-height: 1">“That’s not how I like my pillows.”</div>
-        <div class="small" style="font-size: 14px; padding-bottom: 6px">Elena, 71, living with a serious illness, to her daughter</div>
+        <div class="small" style="font-size: 14px; padding-bottom: 6px">Elena, 71, living with a serious illness, to her daughter · illustrative</div>
       </div>
       <svg id="river" aria-hidden="true" viewBox="0 0 1200 300" preserveAspectRatio="none"></svg>
       <div class="tag" style="top: 70px">WHAT IS SAID</div>
       <div class="tag" style="bottom: 6px">WHAT MAY BE UNDERNEATH</div>
     </div>
-    <div class="wrap" style="padding-top: 28px; padding-bottom: 72px">
-      <p style="margin: 0 0 14px; font-size: 16px" class="body">Select a concern to see the story card that addresses it and the question it suggests.</p>
+    <div class="wrap" style="padding-top: 28px; padding-bottom: 80px">
       <div class="chips" id="chips"></div>
       <div class="split" style="align-items: stretch; gap: 40px">
         <div class="body">
-          <p style="margin: 0 0 16px">Since Elena’s illness progressed, her daughter has moved in to help. Elena corrects how her pillows are arranged and turns down help. Her daughter hears a complaint about pillows.</p>
-          <p style="margin: 0 0 16px">Elena has looked after her family for most of her life. The complaint may be about losing that role, about decisions being made for her, or about what her body can no longer do.</p>
-          <p style="margin: 0">A care reflection kit would give Elena a way to identify these concerns and decide which ones to share with her daughter and her care team.</p>
+          <p style="margin: 0 0 16px">What matters to a person often shows up in everyday experience: roles, routines, relationships and small moments. These are hard to put into words in a short clinical visit.</p>
+          <p style="margin: 0">Elena’s daughter moved in to help after Elena’s illness progressed. Elena corrects how her pillows are arranged and turns down help. Underneath may be a lost role, decisions made for her, or what her body can no longer do.</p>
         </div>
         <div class="panel" aria-live="polite">
           <div class="bandtop" id="sel-band"></div>
           <div class="in">
             <div class="head"><span id="sel-name"></span><span id="sel-card"></span></div>
             <div id="sel-story" style="font-size: 16px" class="body"></div>
-            <div class="small" style="border-top: 1px solid var(--line); padding-top: 14px">a family member or clinician might ask</div>
+            <div class="small" style="border-top: 1px solid var(--line); padding-top: 14px">a question that could open it</div>
             <div class="q" id="sel-q"></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <p class="label">Prior work</p><div class="rule"></div>
-      <div class="split" style="align-items: start; margin-bottom: 40px">
-        <h2>We have designed and deployed reflection kits before.</h2>
-        <p class="body" style="margin: 0">Two earlier projects show that people will complete printed reflection materials at their own pace, and that their reflections can open a conversation. The proposed kit builds on both.</p>
-      </div>
-      <div class="g2">
-        <div class="prior">
-          <img src="images/probe/kit.png" alt="The Aging Reflection Probe kit">
-          <h3 class="serif" style="font-size: 25px; font-weight: 400; margin: 0">Aging Reflection Probe kit</h3>
-          <ul class="facts">
-            <li>A seven-day reflection booklet, designed with older adults through pilots and a focus group.</li>
-            <li>Deployed with 24 older adults across four living contexts in urban India. All 24 returned completed booklets.</li>
-            <li>Offered in three languages, with tick-box options for days when writing is hard. Any activity could be skipped.</li>
-            <li>In follow-up interviews, participants used their booklets to explain and expand on their reflections.</li>
-            <li>Published at ACM DIS 2025. <a href="https://doi.org/10.1145/3715336.3735430">doi.org/10.1145/3715336.3735430</a></li>
-          </ul>
-        </div>
-        <div class="prior">
-          <div class="cardrow">
-            <img src="images/someone-needed-me.png" alt="Someone Needed Me card">
-            <img src="images/one-courageous-no.png" alt="One Courageous No card">
-            <img src="images/changed-with-age.png" alt="Changed with Age card">
-          </div>
-          <h3 class="serif" style="font-size: 25px; font-weight: 400; margin: 0">Storytelling cards</h3>
-          <ul class="facts">
-            <li>A deck of story cards based on nine aspects of how people see their own aging, such as feeling valued, agency and changes in the body.</li>
-            <li>Each card describes an everyday moment and prompts a short story about one part of life.</li>
-            <li>Developed and used in our ongoing research on reflection with older adults.</li>
-          </ul>
-        </div>
-      </div>
-      <p class="note" style="margin: 24px 0 0">More about this work: <a href="https://www.neetakhanuja.com">neetakhanuja.com</a></p>
-    </div>
-  </section>
-
-  <section class="section tinted">
-    <div class="wrap">
-      <p class="label">The proposed kit</p><div class="rule"></div>
-      <h2 style="margin-bottom: 32px; max-width: 760px">Three components, to be co-designed with a palliative care team.</h2>
-      <div class="g3" id="parts"></div>
-      <button type="button" class="textlink" data-go="toolkit" style="margin-top: 26px">The proposed kit in detail →</button>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap split" style="align-items: start">
-      <div>
-        <p class="label">Study plan</p><div class="rule"></div>
-        <h2 style="margin-bottom: 18px">A six-month co-design study.</h2>
-        <p class="body" style="margin: 0 0 22px">Co-design the kit with clinicians, people living with serious illness and their families. Pilot it with a small number of patients and families. Revise it based on what we learn.</p>
-        <button type="button" class="textlink" data-go="pilot">See the study plan →</button>
-      </div>
-      <div>
-        <p class="label">Status</p><div class="rule"></div>
-        <h2 style="margin-bottom: 18px">A proposal, not a finished tool.</h2>
-        <p class="body" style="margin: 0">The kit has not been built or tested with people living with serious illness. The components on this page are initial concepts for co-design. The kit is not a clinical assessment and does not replace care.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="tinted">
-    <div style="max-width: 720px; margin: 0 auto; padding: 72px 24px; text-align: center">
-      <h2 style="font-size: 36px; margin-bottom: 12px">Collaborate on this work.</h2>
-      <p class="body" style="margin: 0 0 12px">We are looking for palliative care clinicians, social workers, chaplains and researchers interested in co-designing and studying care reflection kits. Write to <a href="mailto:neetakhanuja@gmail.com">neetakhanuja@gmail.com</a>.</p>
-      <p class="note" style="margin: 0">Neeta Khanuja, designer and HCI researcher, Carnegie Mellon University and Instituto Superior Técnico, University of Lisbon</p>
+      <div style="margin-top: 40px"><button type="button" class="textlink" data-go="materials">Next: reflection materials we have made →</button></div>
     </div>
   </section>
 </div>
 
-<!-- THE PROPOSED KIT -->
-<div class="tab" id="tab-toolkit" hidden>
-  <section class="wrap" style="padding-top: 48px; padding-bottom: 56px">
-    <p class="label">The proposed kit</p><div class="rule"></div>
-    <h1 style="font-size: clamp(36px, 5vw, 50px); max-width: 820px; margin-bottom: 18px">Three components, each adapted from earlier work.</h1>
-    <p class="lead" style="margin: 0; max-width: 720px">A reflection booklet, a set of story cards and a one-page shared map. These are initial concepts. Their content and format would be decided with clinicians, people living with serious illness, and their families.</p>
-  </section>
-
-  <section class="section tinted">
-    <div class="wrap">
-      <p class="label">How the components work together</p><div class="rule"></div>
-      <h2 style="margin-bottom: 32px">From reflection to a shared conversation.</h2>
-      <div class="g4" id="flow"></div>
-    </div>
-  </section>
-
+<div class="tab" id="tab-materials" hidden>
   <section class="section">
-    <div class="wrap split" style="align-items: center">
-      <div>
-        <p class="label">1 · Reflection booklet</p><div class="rule"></div>
-        <p class="basedon">ADAPTED FROM THE AGING REFLECTION PROBE</p>
-        <h2 style="margin-bottom: 18px">A short daily booklet.</h2>
-        <p class="body" style="margin: 0 0 16px">Each day would start with a check of mood and energy, followed by one activity about one part of life. Tick-box options would cover days when writing is hard, and every page could be skipped.</p>
-        <p class="body" style="margin: 0">For people living with serious illness, the prompts would be rewritten with the care team, kept low in emotional intensity, and shortened to fit changing energy.</p>
-      </div>
-      <img src="images/probe/kit.png" alt="The original Aging Reflection Probe kit" style="display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto">
-    </div>
-  </section>
-
-  <section class="section tinted">
     <div class="wrap">
-      <p class="label">2 · Story cards</p><div class="rule"></div>
-      <p class="basedon">ADAPTED FROM OUR STORYTELLING CARDS</p>
-      <div class="split" style="align-items: start; margin-bottom: 40px">
-        <h2>One card, one part of life.</h2>
-        <p class="body" style="margin: 0">Each card would describe an everyday moment and open one of nine parts of life, such as feeling valued, making decisions or changes in the body. A person could use a card alone, or a family member or clinician could use it to start a conversation. Below are three cards from the existing deck, with the questions they might suggest for Elena.</p>
+      <p class="label">Material artifacts can gather these experiences</p><div class="rule"></div>
+      <h2 style="margin-bottom: 28px">The Aging Reflection Probe.</h2>
+      <div class="stats">
+        <div class="stat"><div class="n">7</div><div class="t">days, one part of life each day</div></div>
+        <div class="stat"><div class="n">24</div><div class="t">older adults in urban India</div></div>
+        <div class="stat"><div class="n">4</div><div class="t">living contexts</div></div>
+        <div class="stat"><div class="n">24 / 24</div><div class="t">booklets returned completed</div></div>
+        <div class="stat"><div class="n">3</div><div class="t">languages</div></div>
       </div>
-      <div class="g3" id="card-examples"></div>
+      <div class="g3 tiles">
+        <img src="images/kit/t-cover.jpg" alt="The Aging Reflection Probe booklet and its jute pouch">
+        <img src="images/kit/t-energy.jpg" alt="Booklet page: daily check of mood and energy">
+        <img src="images/kit/t-d1.jpg" alt="Booklet page: social connections at different ages">
+        <img src="images/kit/t-d2a.jpg" alt="Booklet page: superpowers">
+        <img src="images/kit/t-d3.jpg" alt="Booklet page: which age would you choose">
+        <img src="images/kit/t-d5.jpg" alt="Booklet page: with whom do you feel useful and valuable">
+      </div>
+      <p class="ref">The booklet and its jute pouch, and pages from the booklet: daily check-in, social connections, superpowers, choosing an age, feeling valued. Each participant took part in a follow-up semi-structured interview. Khanuja, Nisi and Forlizzi, ACM DIS 2025 · <a href="https://doi.org/10.1145/3715336.3735430">doi.org/10.1145/3715336.3735430</a></p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap split" style="align-items: start">
-      <div>
-        <p class="label">3 · Shared map</p><div class="rule"></div>
-        <p class="basedon">NEW COMPONENT</p>
-        <h2 style="margin-bottom: 18px">A one-page summary in the person’s own words.</h2>
-        <p class="body" style="margin: 0 0 16px">After reflecting, the person would fill in one page: the parts of life the illness is affecting, what matters most to them now, and what they want their family and care team to know.</p>
-        <p class="body" style="margin: 0">This is the communication component. The person would decide whether to share it, and with whom. They could bring it to an appointment or a family meeting.</p>
-      </div>
-      <div class="box" style="padding: 32px">
-        <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; letter-spacing: 0.12em; color: var(--muted)"><span>SHARED MAP · ILLUSTRATIVE EXAMPLE</span><span>Elena</span></div>
-        <div class="serif" style="margin: 16px 0 20px; font-size: 27px; line-height: 1.2">Still the one who looks after this family</div>
-        <div style="font-size: 12px; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 10px">PARTS OF LIFE AFFECTED</div>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px" id="map-tags"></div>
-        <div style="border-top: 1px solid var(--line); padding-top: 14px; margin-bottom: 14px">
-          <div style="font-size: 12px; letter-spacing: 0.12em; color: var(--muted)">WHAT MATTERS MOST NOW</div>
-          <div class="serif" style="margin-top: 4px; font-size: 19px">Deciding how my home is run, and being asked before things change.</div>
+  <section class="section" style="padding-top: 0">
+    <div class="wrap" style="border-top: 1px solid var(--line); padding-top: 56px">
+      <p class="label">Cards that open one part of life at a time</p><div class="rule"></div>
+      <h2 style="margin-bottom: 24px">SPA reflection cards.</h2>
+      <img src="images/kit/spa-cards.jpg" alt="The eight SPA reflection cards" style="display: block; width: 100%; height: auto">
+      <div class="g4 spa" id="spa"></div>
+      <p class="ref">Eight cards covering nine aspects of life, each pairing an abstract visual with a prompt. Co-designed with older adults in India. ACM DIS 2026 · <a href="https://doi.org/10.1145/3800645.3812832">doi.org/10.1145/3800645.3812832</a></p>
+      <h2 style="margin: 72px 0 24px">Storytelling cards.</h2>
+      <div class="split" style="align-items: center; gap: 48px">
+        <div class="cardstack">
+          <img src="images/kit/c-deck.png" alt="The storytelling card deck with two cards">
+          <img src="images/kit/c-three-cards.png" alt="Three storytelling cards: Someone Needed Me, One Courageous No, Changed with Age">
         </div>
-        <div style="border-top: 1px solid var(--line); padding-top: 14px">
-          <div style="font-size: 12px; letter-spacing: 0.12em; color: var(--muted)">WHAT I WANT MY CARE TEAM TO KNOW</div>
-          <div class="serif" style="margin-top: 4px; font-size: 19px">I would rather do less and do it myself than have everything done for me.</div>
+        <div class="body">
+          <p style="margin: 0 0 14px">A deck of story cards organized by aspects of how people see their own aging. Each card names an everyday moment, such as “Someone Needed Me” or “One Courageous No”.</p>
+          <p style="margin: 0">The card gives a concrete starting point. The person tells a short story about it in their own words.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section tinted">
-    <div class="wrap split" style="align-items: start">
-      <div>
-        <p class="label">Future research question</p><div class="rule"></div>
-        <h2>Thematic synthesis.</h2>
-      </div>
-      <div class="body">
-        <p style="margin: 0 0 16px">A later question is how people could be helped to see themes across their booklet, cards and map. We would first study how trained human facilitators draft such summaries, and how people review, revise and approve them. Clinician-guided tools, including AI-assisted ones, would come only after that, and only with careful evaluation.</p>
-        <p class="note" style="margin: 0">Neither a synthesis workflow nor an AI system has been built or validated.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <p class="label">Design principles</p><div class="rule"></div>
-      <h2 style="margin-bottom: 28px">How the kit would treat people.</h2>
-      <div class="g3" style="gap: 16px 28px" id="commitments"></div>
-      <div style="margin-top: 48px"><button type="button" class="textlink" data-go="pilot">Next: the study plan →</button></div>
+      <div style="margin-top: 40px"><button type="button" class="textlink" data-go="kits">Next: care reflection kits →</button></div>
     </div>
   </section>
 </div>
 
-<!-- STUDY PLAN -->
-<div class="tab" id="tab-pilot" hidden>
-  <section class="wrap" style="padding-top: 48px; padding-bottom: 56px">
-    <p class="label">Study plan · six months</p><div class="rule"></div>
-    <h1 style="font-size: clamp(36px, 5vw, 50px); max-width: 820px; margin-bottom: 18px">Co-design with a palliative care team, then a small pilot.</h1>
-    <p class="lead" style="margin: 0; max-width: 720px">The kit would be designed with clinicians, people living with serious illness and their families. A small number of patients and families would then use it between visits.</p>
-  </section>
-
-  <section class="wrap" style="padding-bottom: 72px">
-    <div class="g3" id="phases"></div>
-    <p class="note" style="margin: 24px 0 0">A proposal for discussion. The plan would follow the care team’s guidance and institutional ethics review.</p>
-  </section>
-
-  <section class="section tinted">
-    <div class="wrap split" style="align-items: start">
-      <div>
-        <p class="label">What the pilot would measure</p><div class="rule"></div>
-        <h2 style="margin-bottom: 18px">Pilot questions.</h2>
-      </div>
-      <div class="rows" id="pilot-questions"></div>
-    </div>
-  </section>
-
+<div class="tab" id="tab-kits" hidden>
   <section class="section">
-    <div class="wrap" style="max-width: 720px; text-align: center">
-      <h2 style="font-size: 36px; margin-bottom: 12px">Collaborate on this work.</h2>
-      <p class="body" style="margin: 0 0 24px">We are looking for palliative care clinicians, social workers, chaplains, researchers and family caregivers who would like to shape this study.</p>
-      <a class="btn" href="mailto:neetakhanuja@gmail.com">Write to neetakhanuja@gmail.com</a>
+    <div class="wrap">
+      <p class="label">What this means for care reflection kits</p><div class="rule"></div>
+      <div class="rows" id="qualities" style="margin-bottom: 72px"></div>
+      <p class="question">How might we design care reflection kits that help people living with a serious illness gather their everyday experiences and share what matters with their families and care teams?</p>
     </div>
   </section>
 </div>
@@ -304,11 +164,11 @@
 
 <footer class="site">
   <div class="wrap">
-    <div>Care Reflection Kits · a research proposal in development · 2026</div>
-    <div>Not a clinical assessment. It does not replace medical or psychological care.</div>
+    <div>Neeta Khanuja · Carnegie Mellon University and Instituto Superior Técnico, University of Lisbon · <a href="https://www.neetakhanuja.com">neetakhanuja.com</a></div>
+    <div>Elena is an illustrative example.</div>
   </div>
 </footer>
 
-<script src="toolkit.js?v=3"></script>
+<script src="kits.js?v=5"></script>
 </body>
 </html>
