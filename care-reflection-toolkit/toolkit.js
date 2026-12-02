@@ -10,7 +10,7 @@
   }
 
   /* ---------- tabs ---------- */
-  var TABS = ["overview", "toolkit", "pilot", "research"];
+  var TABS = ["overview", "toolkit", "research", "pilot"];
   function show(tab, scrollId) {
     if (TABS.indexOf(tab) === -1) { tab = "overview"; }
     TABS.forEach(function (t) { document.getElementById("tab-" + t).hidden = t !== tab; });
@@ -98,7 +98,7 @@
       if (on) {
         document.getElementById("sel-band").style.background = c.col;
         document.getElementById("sel-name").textContent = c.name;
-        document.getElementById("sel-card").textContent = "card · " + c.card;
+        document.getElementById("sel-card").textContent = "story card · " + c.card;
         document.getElementById("sel-story").textContent = c.story;
         document.getElementById("sel-q").textContent = "“" + c.q + "”";
       }
@@ -119,8 +119,8 @@
 
   var parts = document.getElementById("parts");
   [["At home, over a week", "Reflection booklet", "Short daily activities the person would complete at their own pace, in writing or with tick boxes.", COL.yellow],
-   ["With family or a clinician", "Conversation cards", "Each card would start a conversation about one part of life, from a small everyday moment.", COL.pink],
-   ["To keep or to share", "A personal map", "One page in the person’s own words: what the change is touching and what matters most now. To be designed with care teams.", COL.blue]].forEach(function (p) {
+   ["Alone, with family or a clinician", "Story cards", "Each card would open a conversation about one part of life, starting from a small everyday moment.", COL.pink],
+   ["To keep or to share", "A personal map", "One page in the person’s own words: what the illness is touching and what matters most now. The part meant for sharing.", COL.blue]].forEach(function (p) {
     parts.appendChild(box(p[0], p[1], p[2], p[3]));
   });
 
@@ -146,12 +146,12 @@
    "Tick-box options for days when energy is low or writing is hard.",
    "The person decides what is shared, and with whom.",
    "It would not be a clinical assessment and would not replace care.",
-   "Materials would be developed and tested with clinicians, patients and families before use."].forEach(function (m) {
+   "Materials would be developed and tested with clinicians, people living with serious illness, and families before use."].forEach(function (m) {
     commitments.appendChild(el("div", { style: "border-top: 1px solid #D9CEBF; padding-top: 12px" }, m));
   });
 
   var phases = document.getElementById("phases");
-  [["Months 1–2", "Co-design", "Adapt the booklet, cards and map with clinicians, social workers, chaplains and family caregivers."],
+  [["Months 1–2", "Co-design", "Adapt the booklet, story cards and map with clinicians, social workers, chaplains, people living with serious illness and family caregivers."],
    ["Months 3–4", "Pilot at home", "A small number of patients and families try the toolkit at home between visits."],
    ["Months 5–6", "Learn and refine", "Interviews with participants and the care team. A revised toolkit and a short report on what worked."]].forEach(function (p) {
     var d = el("div", { "class": "phase" });
@@ -191,11 +191,50 @@
   });
 
   var pq = document.getElementById("pilot-questions");
-  ["Do patients and families find the reflection materials useful?",
+  ["Do people living with serious illness and their families find the reflection materials useful?",
    "Would help with summarizing reflections be useful, and who should provide it?",
    "Do clinicians find the resulting map useful and practical within existing care workflows?",
-   "How does the toolkit complement existing serious-illness communication resources, such as advance care planning letters and conversation guides?"].forEach(function (q) {
+   "How does the toolkit complement existing serious-illness communication resources?"].forEach(function (q) {
     pq.appendChild(el("div", { "class": "body" }, q));
+  });
+
+  /* ---------- the original probe: pages and findings ---------- */
+  var PAGES = {
+    checkin: ["Daily check-in", "Each day began with mood faces and tick boxes for physical and mental energy.", "Could help a person notice good and hard days during treatment."],
+    connections: ["Social connections over time", "Who was in your life at 30, between 30 and 60, and now?", "Who is around now that the illness has changed things, and who is missed."],
+    valued: ["Feeling useful and valued", "With whom do you feel useful and valuable, and why?", "Where a person still gives to others, as in Elena’s story."],
+    decisions: ["Who you consult for decisions", "For day-to-day, financial, health and social decisions: do you decide yourself, or with whom?", "Which decisions the person wants to keep making, at home and about their care."],
+    age: ["Choosing an age", "Instead of your current age, which age would you choose to go to, and why? In our study, 23 of 24 people chose a younger age.", "How a person sees themselves now, and what they miss."],
+    wishes: ["Three wishes", "If a genie gave you three wishes, what would you ask for, and why?", "What matters most, asked lightly."]
+  };
+  function page(key, withAdapt) {
+    var p = PAGES[key];
+    var f = el("figure");
+    var a = el("a", { href: "images/probe/spread-" + key + ".jpg", target: "_blank", rel: "noopener" });
+    a.appendChild(el("img", { "class": "spread", src: "images/probe/spread-" + key + ".jpg", alt: "Booklet page: " + p[0] }));
+    f.appendChild(a);
+    var c = el("figcaption");
+    c.appendChild(el("strong", null, p[0]));
+    c.appendChild(document.createTextNode(p[1]));
+    if (withAdapt) { c.appendChild(el("em", null, "For serious illness: " + p[2])); }
+    f.appendChild(c);
+    return f;
+  }
+  var strip = document.getElementById("strip");
+  ["checkin", "valued", "decisions"].forEach(function (k) { strip.appendChild(page(k, false)); });
+  var gallery = document.getElementById("gallery");
+  ["checkin", "connections", "valued", "decisions", "age", "wishes"].forEach(function (k) { gallery.appendChild(page(k, true)); });
+
+  var findings = document.getElementById("findings");
+  ["All 24 participants returned completed booklets, and most took part fully. The small, portable booklet made it easy to keep going, even while travelling.",
+   "People wrote in the language they were comfortable with, even when it differed from the language of their booklet.",
+   "People took part at the level that suited them. One participant who could not write after an injury answered with the tick boxes.",
+   "Prompts were kept low in emotional intensity, and any activity could be skipped. One participant shared things he had not told anyone in years. Another asked for a second booklet to keep.",
+   "In follow-up interviews, participants turned back to their booklets and read their reflections aloud. The booklet became a starting point for conversation."].forEach(function (t, i) {
+    var r = el("div", { "class": "finding" });
+    r.appendChild(el("div", { "class": "num" }, String(i + 1)));
+    r.appendChild(el("div", { "class": "body", style: "margin: 0" }, t));
+    findings.appendChild(r);
   });
 
   show(location.hash.slice(1) || "overview");
