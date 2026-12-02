@@ -102,32 +102,33 @@
   select("valued");
 
   var Q = [
-    ["Situated in daily life, over days", "One part of life each day for seven days, fitted into people’s routines.", "Used between visits, on good days and hard days."],
-    ["Many ways to respond", "Writing, tick boxes or marks. One participant who could not write after an injury used the tick boxes.", "Works when energy and strength change."],
-    ["Own words, own language", "Three languages. People often wrote in a different language from the one printed.", "People describe their situation in their own terms."],
-    ["Gentle, every page optional", "Low emotional intensity. Any activity could be skipped. One participant shared things he had not told anyone in years.", "Hard topics approached at the person’s pace."],
-    ["Something to keep and share", "Participants returned to their booklets in interviews and read reflections aloud. One asked for a copy to keep.", "Brought to a conversation with family or the care team. The person chooses what to share."]
+    ["Situated in daily life, over days", "People reflected on one part of life each day for seven days, within their own routines."],
+    ["Many ways to respond", "People could write, tick boxes or mark answers. One participant who could not write after an injury used the tick boxes."],
+    ["Own words, own language", "The booklet came in three languages. People often wrote in a different language from the one printed."],
+    ["Gentle, every page optional", "Prompts were kept low in emotional intensity, and any activity could be skipped. One participant shared things he had not told anyone in years."],
+    ["Something to keep and return to", "In interviews, participants returned to their booklets and read their reflections aloud. One asked for a copy to keep."]
   ];
   var qbox = document.getElementById("qualities");
   Q.forEach(function (x) {
     var r = el("div", { "class": "qrow" });
     r.appendChild(el("div", { "class": "k" }, x[0]));
-    var a = el("div", { "class": "v" }); a.appendChild(el("b", null, "In the probe")); a.appendChild(document.createTextNode(x[1])); r.appendChild(a);
-    var b = el("div", { "class": "v" }); b.appendChild(el("b", null, "In palliative care")); b.appendChild(document.createTextNode(x[2])); r.appendChild(b);
+    r.appendChild(el("div", { "class": "v" }, x[1]));
     qbox.appendChild(r);
   });
+
   var spa = document.getElementById("spa");
-  [["social", "What do relationships mean for you?"],
-   ["self-efficacy", "What do you like to do for yourself? How do you feel about things you can or cannot do?"],
-   ["age related transitions", "Have you ever had the experience of change and how do you accept the changes that come with time?"],
-   ["life satisfaction", "What do you do to increase contentment in your life?"],
-   ["decision-making", "Do you reflect on your needs and make appropriate decisions for your life?"],
-   ["self-value", "What actions can you take right now that will benefit both you and others?"],
-   ["age association", "How do you remain positive as you age?"],
-   ["emotions", "Do you trust your inner self? And which emotion feels the clearest to you today?"]].forEach(function (c) {
+  [["social", "social", "What do relationships mean for you?"],
+   ["self-efficacy", "self-efficacy", "What do you like to do for yourself? How do you feel about things you can or cannot do?"],
+   ["change", "change", "Have you ever had the experience of change and how do you accept the changes that come with time?"],
+   ["life-satisfaction", "life satisfaction", "What do you do to increase contentment in your life?"],
+   ["decision-making", "decision-making", "Do you reflect on your needs and make appropriate decisions for your life?"],
+   ["self-value", "self-value", "What actions can you take right now that will benefit both you and others?"],
+   ["age-association", "age association", "How do you remain positive as you age?"],
+   ["emotions", "emotions", "Do you trust your inner self? And which emotion feels the clearest to you today?"]].forEach(function (c) {
     var d = el("div");
-    d.appendChild(el("div", { "class": "as" }, c[0]));
-    d.appendChild(el("div", { "class": "pr" }, c[1]));
+    d.appendChild(el("img", { src: "images/spa/" + c[0] + ".png", alt: c[1] + " card" }));
+    d.appendChild(el("div", { "class": "as" }, c[1]));
+    d.appendChild(el("div", { "class": "pr" }, c[2]));
     spa.appendChild(d);
   });
 
