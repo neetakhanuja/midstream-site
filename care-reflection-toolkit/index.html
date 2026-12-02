@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Care Reflection Toolkit · reflection probes for changing health</title>
+<meta name="description" content="A research concept in development: adapting aging reflection probes for people facing a change in health, their families, and the clinicians who care for them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1">
+<style>
+  .phase { border-top: 2px solid var(--ink); padding-top: 16px; }
+  .phase .when { font-size: 12px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<header class="site wrap">
+  <button type="button" class="brand" data-go="overview">Care Reflection Toolkit</button>
+  <nav class="tabs" aria-label="Main">
+    <button type="button" data-go="overview">Overview</button>
+    <button type="button" data-go="toolkit">The Proposed Toolkit</button>
+    <button type="button" data-go="pilot">The Pilot</button>
+    <button type="button" data-go="research">Research</button>
+    <a class="btn" href="#contact" data-go="overview" data-scroll="contact">Get in touch</a>
+  </nav>
+</header>
+<svg class="band" id="band" aria-hidden="true" viewBox="0 0 1200 22" preserveAspectRatio="none"></svg>
+
+<main>
+
+<!-- OVERVIEW -->
+<div class="tab" id="tab-overview">
+  <section class="wrap" style="padding-top: 56px; padding-bottom: 24px">
+    <p class="label">A research concept in development · adapting aging reflection probes for changing health</p>
+    <h1 style="max-width: 900px">When health changes, the hardest moments often happen at home.</h1>
+    <p class="lead" style="margin: 28px 0 0; max-width: 680px">This project proposes to adapt a reflection probe we tested with older adults for people navigating a serious or changing health situation, their families, and the clinicians who care for them. The aim is to help people put into words what a change is touching in their lives.</p>
+  </section>
+
+  <section aria-label="Elena's complaint and the nine currents underneath it" style="padding-top: 24px">
+    <div class="river">
+      <div class="wrap" style="position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+        <div class="quote" style="font-size: clamp(30px, 4.5vw, 44px); line-height: 1">“That’s not how I like my pillows.”</div>
+        <div class="small" style="font-size: 14px; padding-bottom: 6px">Elena, 71, to her daughter, who moved in to help at home</div>
+      </div>
+      <svg id="river" aria-hidden="true" viewBox="0 0 1200 300" preserveAspectRatio="none"></svg>
+      <div class="tag" style="top: 70px">SURFACE</div>
+      <div class="tag" style="bottom: 6px">UNDERNEATH</div>
+    </div>
+
+    <div class="wrap" style="padding-top: 28px; padding-bottom: 72px">
+      <p style="margin: 0 0 14px; font-size: 16px" class="body">Nine currents can run under one small moment. Choose one to see the card behind it, and the question it becomes for Elena.</p>
+      <div class="chips" id="chips"></div>
+      <div class="split" style="align-items: stretch; gap: 40px">
+        <div class="body">
+          <p style="margin: 0 0 16px">Since her health changed, Elena’s daughter has moved in to help. Elena keeps correcting how her pillows are arranged, and sends help away. Her daughter hears a complaint about pillows.</p>
+          <p style="margin: 0 0 16px">For most of her life, Elena looked after everyone else. Being the one who cares for the family may be part of how she knows who she is.</p>
+          <p style="margin: 0">Families and care teams usually see the surface. The proposed toolkit would help people find and name what is underneath, at their own pace and in their own words.</p>
+        </div>
+        <div class="panel" aria-live="polite">
+          <div class="bandtop" id="sel-band"></div>
+          <div class="in">
+            <div class="head"><span id="sel-name"></span><span id="sel-card"></span></div>
+            <div id="sel-story" style="font-size: 16px" class="body"></div>
+            <div class="small" style="border-top: 1px solid var(--line); padding-top: 14px">a family member or clinician might ask</div>
+            <div class="q" id="sel-q"></div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+        <button type="button" class="btn" data-go="toolkit">See the proposed toolkit →</button>
+        <span class="note">Elena is an illustrative example, not a patient.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tinted">
+    <div class="wrap">
+      <p class="label">The proposed toolkit</p><div class="rule"></div>
+      <h2 style="margin-bottom: 32px; max-width: 700px">A booklet for home, cards for conversation, and a map to share.</h2>
+      <div class="g3" id="parts"></div>
+      <p class="note" style="margin: 20px 0 0">These are initial design concepts. Each would be co-designed with clinicians, patients and families before anyone uses it.</p>
+      <button type="button" class="textlink" data-go="toolkit" style="margin-top: 26px">Inside the proposed toolkit →</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split" style="align-items: start">
+      <div>
+        <p class="label">Alongside existing tools</p><div class="rule"></div>
+        <h2 style="margin-bottom: 18px">Earlier, and closer to home.</h2>
+      </div>
+      <div class="body">
+        <p style="margin: 0 0 16px">Resources such as The Conversation Project, the What Matters to Me Workbook, the Go Wish cards and the Serious Illness Conversation Guide already support serious-illness conversations. The Stanford Letter Project helps people write a letter to their doctors and loved ones about their wishes for care at the end of life.</p>
+        <p style="margin: 0 0 16px">This project explores a complementary approach. It focuses on how changing health affects everyday roles, routines, independence, relationships and personal identity, often well before end-of-life decisions are discussed.</p>
+        <p style="margin: 0">Reflections of this kind could later help a person prepare for those conversations, or write a letter of their own.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tinted">
+    <div class="wrap split" style="align-items: start">
+      <div>
+        <p class="label">The pilot</p><div class="rule"></div>
+        <h2 style="margin-bottom: 18px">Co-designed with a care team, then tried at home.</h2>
+        <p class="body" style="margin: 0 0 22px">A proposed six-month pilot: co-design with clinicians and families, a small pilot at home, then a revised toolkit.</p>
+        <button type="button" class="textlink" data-go="pilot">See the pilot →</button>
+      </div>
+      <div>
+        <p class="label">Research foundation</p><div class="rule"></div>
+        <h2 style="margin-bottom: 18px">Based on a booklet tested with older adults.</h2>
+        <p class="body" style="margin: 0 0 22px">The proposed toolkit builds on research on how people see themselves as they age, and on a reflection booklet that all 24 participants in our study completed.</p>
+        <button type="button" class="textlink" data-go="research">Explore the research →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div style="max-width: 720px; margin: 0 auto; padding: 72px 24px; text-align: center">
+      <h2 style="font-size: 36px; margin-bottom: 12px">Help shape the toolkit.</h2>
+      <p class="body" style="margin: 0">If you care for people facing a change in health, or are going through one yourself, we would like to hear from you. Write to <a href="mailto:neetakhanuja@gmail.com">neetakhanuja@gmail.com</a>.</p>
+    </div>
+  </section>
+</div>
+
+<!-- TOOLKIT -->
+<div class="tab" id="tab-toolkit" hidden>
+  <section class="wrap" style="padding-top: 48px; padding-bottom: 56px">
+    <p class="label">The proposed toolkit</p><div class="rule"></div>
+    <h1 style="font-size: clamp(36px, 5vw, 50px); max-width: 760px; margin-bottom: 18px">Three initial concepts, to be co-designed.</h1>
+    <p class="lead" style="margin: 0; max-width: 680px">A booklet to complete at home, cards to start conversations with family or a care team, and a one-page map in the person’s own words. These are starting points for co-design with clinicians, patients and families. None of them is a finished material.</p>
+  </section>
+
+  <section class="section tinted">
+    <div class="wrap split" style="align-items: center">
+      <div>
+        <p class="label">The reflection booklet</p><div class="rule"></div>
+        <h2 style="margin-bottom: 18px">Tested at home with older adults.</h2>
+        <p class="body" style="margin: 0 0 16px">The proposed toolkit would adapt the Aging Reflection Probe, a seven-day booklet we designed and tested with older adults. Each day covers one part of life. Each day starts with a quick check of mood and energy, and every activity offers tick-box options for days when writing is hard.</p>
+        <p class="body" style="margin: 0 0 16px">In our study with 24 older adults in urban India, all 24 returned completed booklets. Participants wrote in the language they preferred, and one participant who could not write after an injury answered with the tick boxes.</p>
+        <p class="note" style="margin: 0">The photo shows the original probe. A version for changing health would be designed with clinicians, patients and families.</p>
+      </div>
+      <img src="images/probe/kit.png" alt="The original Aging Reflection Probe kit from the study in urban India" style="display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto">
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="label">The cards · proposed</p><div class="rule"></div>
+      <div class="split" style="align-items: start; margin-bottom: 40px">
+        <h2>One card, one part of life.</h2>
+        <p class="body" style="margin: 0">In the proposed toolkit, each card would open one of nine parts of life, such as feeling valued, making decisions, or changes in the body. A family member, a clinician or the person themselves could use a card to start a conversation from a small, everyday moment.</p>
+      </div>
+      <div class="g3" id="card-examples"></div>
+    </div>
+  </section>
+
+  <section class="section tinted">
+    <div class="wrap split" style="align-items: start">
+      <div>
+        <p class="label">The map · proposed</p><div class="rule"></div>
+        <h2 style="margin-bottom: 18px">What matters, in the person’s own words.</h2>
+        <p class="body" style="margin: 0 0 16px">At the end of the reflection, the person would fill in a one-page map: the parts of life the change is touching, what matters most to them now, and what they want their family and care team to know.</p>
+        <p class="body" style="margin: 0">They would decide whether to share it, and with whom. They could bring it to an appointment.</p>
+      </div>
+      <div class="box" style="padding: 32px">
+        <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; letter-spacing: 0.12em; color: var(--muted)"><span>MAP · ILLUSTRATIVE EXAMPLE</span><span>Elena</span></div>
+        <div class="serif" style="margin: 16px 0 20px; font-size: 27px; line-height: 1.2">Still the one who looks after this family</div>
+        <div style="font-size: 12px; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 10px">PARTS OF LIFE THIS TOUCHES</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px" id="map-tags"></div>
+        <div style="border-top: 1px solid var(--line); padding-top: 14px; margin-bottom: 14px">
+          <div style="font-size: 12px; letter-spacing: 0.12em; color: var(--muted)">WHAT MATTERS MOST NOW</div>
+          <div class="serif" style="margin-top: 4px; font-size: 19px">Deciding how my home is run, and being asked before things change.</div>
+        </div>
+        <div style="border-top: 1px solid var(--line); padding-top: 14px">
+          <div style="font-size: 12px; letter-spacing: 0.12em; color: var(--muted)">WHAT I WANT MY CARE TEAM TO KNOW</div>
+          <div class="serif" style="margin-top: 4px; font-size: 19px">I would rather do less and do it myself than have everything done for me.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="label">Future research question</p><div class="rule"></div>
+      <div class="split" style="align-items: start; margin-bottom: 40px">
+        <h2>Thematic synthesis.</h2>
+        <div class="body">
+          <p style="margin: 0 0 16px">A later question for this research is how people could be helped to see themes across their booklet, cards and map. We would first study how trained human facilitators draft such summaries, and how people review, revise and approve them.</p>
+          <p style="margin: 0">Clinician-guided tools, including AI-assisted ones, would come only after that, and only with careful evaluation.</p>
+        </div>
+      </div>
+      <p class="small" style="margin: 0 0 14px">A process we would study</p>
+      <div class="g4" id="synthesis-steps"></div>
+      <p class="note" style="margin: 20px 0 0">Neither a synthesis workflow nor an AI system has been built or validated.</p>
+    </div>
+  </section>
+
+  <section class="section tinted">
+    <div class="wrap">
+      <p class="label">Designed with care</p><div class="rule"></div>
+      <h2 style="margin-bottom: 28px">Principles for the design.</h2>
+      <div class="g3" style="gap: 16px 28px" id="commitments"></div>
+      <div style="margin-top: 48px"><button type="button" class="textlink" data-go="pilot">Next: the pilot →</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- PILOT -->
+<div class="tab" id="tab-pilot" hidden>
+  <section class="wrap" style="padding-top: 48px; padding-bottom: 56px">
+    <p class="label">A proposed six-month pilot</p><div class="rule"></div>
+    <h1 style="font-size: clamp(36px, 5vw, 50px); max-width: 760px; margin-bottom: 18px">Co-designed with a care team, then tried at home.</h1>
+    <p class="lead" style="margin: 0; max-width: 680px">The toolkit would be designed together with clinicians, patients and families, then used at home by a small number of families between visits.</p>
+  </section>
+
+  <section class="wrap" style="padding-bottom: 72px">
+    <div class="g3" id="phases"></div>
+    <p class="note" style="margin: 24px 0 0">A proposal for discussion. The plan would follow the care team’s guidance and institutional ethics review.</p>
+  </section>
+
+  <section class="section tinted">
+    <div class="wrap split" style="align-items: start">
+      <div>
+        <p class="label">What the pilot would show</p><div class="rule"></div>
+        <h2 style="margin-bottom: 18px">Questions to answer together.</h2>
+      </div>
+      <div class="rows" id="pilot-questions"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap" style="max-width: 720px; text-align: center">
+      <h2 style="font-size: 36px; margin-bottom: 12px">Interested in working together?</h2>
+      <p class="body" style="margin: 0 0 24px">We are looking for clinicians, social workers, chaplains, researchers and family caregivers who would like to shape this work.</p>
+      <a class="btn" href="mailto:neetakhanuja@gmail.com">Write to neetakhanuja@gmail.com</a>
+      <div style="margin-top: 32px"><button type="button" class="textlink" data-go="research">Next: the research →</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- RESEARCH -->
+<div class="tab" id="tab-research" hidden>
+  <section class="wrap split" style="align-items: start; padding-top: 48px; padding-bottom: 64px">
+    <div>
+      <p class="label">Research</p><div class="rule"></div>
+      <h1 style="font-size: clamp(36px, 5vw, 50px); margin-bottom: 18px">Nine parts of how we see ourselves.</h1>
+      <p class="lead" style="margin: 0 0 16px">How people see their own aging is linked to their physical, emotional and cognitive wellbeing. These views take shape during changes in life, including changes in health.</p>
+      <p class="body" style="margin: 0">Research on self-perceptions of aging describes nine aspects. The proposed toolkit would use all nine, described in plain language, so a conversation can reach the parts of life a change touches, even when the person does not name them.</p>
+    </div>
+    <div style="border-top: 1px solid #E2D9CC" id="aspects"></div>
+  </section>
+
+  <section class="section tinted">
+    <div class="wrap split" style="align-items: start">
+      <div>
+        <p class="label">Earlier work</p><div class="rule"></div>
+        <h2 style="margin-bottom: 18px">A probe people completed at home.</h2>
+        <p class="body" style="margin: 0 0 16px">The Aging Reflection Probe was a seven-day booklet used with 24 older adults across four living contexts in urban India. All 24 returned completed booklets and took part in follow-up interviews.</p>
+        <p class="body" style="margin: 0">The study suggests that a printed booklet, flexible ways to answer, and a choice of language made it easier for people to take part.</p>
+      </div>
+      <div class="body">
+        <p class="label">Publication</p><div class="rule"></div>
+        <p style="margin: 0 0 16px; font-size: 16px">Khanuja, N., Nisi, V. and Forlizzi, J. Designing Aging Reflection Probes to Elicit Self-Perception of Aging (SPA) Beliefs of Older Adults in India. ACM DIS 2025. <a href="https://doi.org/10.1145/3715336.3735430">doi.org/10.1145/3715336.3735430</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split" style="align-items: start">
+      <div>
+        <p class="label">Limits</p><div class="rule"></div>
+        <h2 style="font-size: 36px; margin-bottom: 18px">What still needs testing.</h2>
+        <p class="body" style="margin: 0 0 16px">The nine aspects come from aging research. Whether the toolkit helps people living with a change in health, and how it fits with clinical care, still needs testing. No synthesis workflow or AI system has been built or validated. The co-design pilot is the first step.</p>
+        <p class="body" style="margin: 0">The toolkit organizes reflection and conversation. It is not a clinical or diagnostic instrument.</p>
+      </div>
+      <div class="body">
+        <p class="label">Who is behind this</p><div class="rule"></div>
+        <p style="margin: 0; font-size: 16px">Neeta Khanuja, designer and HCI researcher, Carnegie Mellon University and Instituto Superior Técnico, University of Lisbon · <a href="https://www.neetakhanuja.com">neetakhanuja.com</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div>Care Reflection Toolkit · a research concept in development · 2026</div>
+    <div>A research concept for reflection and conversation. It is not a clinical assessment and does not replace medical or psychological care.</div>
+  </div>
+</footer>
+
+<script src="toolkit.js?v=1"></script>
+</body>
+</html>
