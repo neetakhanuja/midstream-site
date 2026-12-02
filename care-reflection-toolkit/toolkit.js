@@ -10,7 +10,7 @@
   }
 
   /* ---------- tabs ---------- */
-  var TABS = ["overview", "toolkit", "research", "pilot"];
+  var TABS = ["overview", "toolkit", "pilot"];
   function show(tab, scrollId) {
     if (TABS.indexOf(tab) === -1) { tab = "overview"; }
     TABS.forEach(function (t) { document.getElementById("tab-" + t).hidden = t !== tab; });
@@ -118,9 +118,9 @@
   }
 
   var parts = document.getElementById("parts");
-  [["At home, over a week", "Reflection booklet", "Short daily activities the person would complete at their own pace, in writing or with tick boxes.", COL.yellow],
-   ["Alone, with family or a clinician", "Story cards", "Each card would open a conversation about one part of life, starting from a small everyday moment.", COL.pink],
-   ["To keep or to share", "A personal map", "One page in the person’s own words: what the illness is touching and what matters most now. The part meant for sharing.", COL.blue]].forEach(function (p) {
+  [["Adapted from the Aging Reflection Probe", "Reflection booklet", "Short daily activities the person would complete at their own pace, in writing or with tick boxes.", COL.yellow],
+   ["Adapted from our storytelling cards", "Story cards", "Each card would open a conversation with family or a clinician about one part of life, starting from an everyday moment.", COL.pink],
+   ["New component", "Shared map", "One page in the person’s own words: what the illness is affecting, what matters most now, and what they want others to know.", COL.blue]].forEach(function (p) {
     parts.appendChild(box(p[0], p[1], p[2], p[3]));
   });
 
@@ -145,7 +145,7 @@
    "Every page can be skipped. People take part only as far as they want to.",
    "Tick-box options for days when energy is low or writing is hard.",
    "The person decides what is shared, and with whom.",
-   "It would not be a clinical assessment and would not replace care.",
+   "It is not a clinical assessment and does not replace care.",
    "Materials would be developed and tested with clinicians, people living with serious illness, and families before use."].forEach(function (m) {
     commitments.appendChild(el("div", { style: "border-top: 1px solid #D9CEBF; padding-top: 12px" }, m));
   });
@@ -161,33 +161,26 @@
     phases.appendChild(d);
   });
 
-  var aspects = document.getElementById("aspects");
-  [["feeling valued", "Feeling needed and appreciated", COL.pink],
-   ["agency", "Making decisions and having control", COL.amber],
-   ["social presence", "Belonging and connection with people", COL.yellow],
-   ["self-efficacy", "Confidence in what one can do", COL.green],
-   ["activities", "Daily rhythms and routines", COL.green],
-   ["changes in the body", "What the body and mind can do now", COL.blue],
-   ["how others see me", "What others expect, and what I expect of myself", COL.purple],
-   ["life satisfaction", "How one feels about life and its direction", COL.olive],
-   ["emotions", "Feelings that shape experience", COL.orange]].forEach(function (a) {
-    var r = el("div", { "class": "aspect-row" });
-    r.appendChild(el("div", { "class": "sq", style: "background: " + a[2] }));
-    r.appendChild(el("div", { "class": "n" }, a[0]));
-    r.appendChild(el("div", { "class": "l" }, a[1]));
-    aspects.appendChild(r);
-  });
-
-  var syn = document.getElementById("synthesis-steps");
-  [["1", "Reflect", "The person would complete the booklet, cards and map at their own pace."],
-   ["2", "Draft", "A trained facilitator would draft a short summary of the themes."],
-   ["3", "Review", "The person would review, revise and approve the summary."],
-   ["4", "Choose", "The person would decide whether to share it, and with whom."]].forEach(function (r) {
+  var flow = document.getElementById("flow");
+  [["1", "Reflect", "The person completes the booklet over several days, at their own pace."],
+   ["2", "Talk", "Story cards open conversations with family or a clinician about one part of life at a time."],
+   ["3", "Summarize", "The person fills in the shared map in their own words."],
+   ["4", "Share", "The person decides whether to share the map, and with whom."]].forEach(function (r) {
     var b = el("div", { "class": "box", style: "display: flex; flex-direction: column; gap: 10px" });
     b.appendChild(el("div", { "class": "dot", style: "border-radius: 17px; background: #F6F5F2; border: 1px solid #D9CEBF" }, r[0]));
     b.appendChild(el("div", { "class": "serif", style: "font-size: 23px" }, r[1]));
     b.appendChild(el("div", { style: "font-size: 15px; color: #4A433C; line-height: 1.55" }, r[2]));
-    syn.appendChild(b);
+    flow.appendChild(b);
+  });
+
+  var rqs = document.getElementById("rqs");
+  [["RQ1", "How can reflection materials designed with older adults be adapted for people living with serious illness, with clinicians, patients and families as co-designers?"],
+   ["RQ2", "Do the adapted materials help people identify and put into words what the illness is changing in their lives?"],
+   ["RQ3", "Do the resulting reflections support communication with family members and care teams, and can they fit within palliative care practice?"]].forEach(function (q) {
+    var r = el("div", { "class": "rq" });
+    r.appendChild(el("div", { "class": "num" }, q[0]));
+    r.appendChild(el("div", { "class": "body", style: "margin: 0" }, q[1]));
+    rqs.appendChild(r);
   });
 
   var pq = document.getElementById("pilot-questions");
@@ -196,45 +189,6 @@
    "Do clinicians find the resulting map useful and practical within existing care workflows?",
    "How does the toolkit complement existing serious-illness communication resources?"].forEach(function (q) {
     pq.appendChild(el("div", { "class": "body" }, q));
-  });
-
-  /* ---------- the original probe: pages and findings ---------- */
-  var PAGES = {
-    checkin: ["Daily check-in", "Each day began with mood faces and tick boxes for physical and mental energy.", "Could help a person notice good and hard days during treatment."],
-    connections: ["Social connections over time", "Who was in your life at 30, between 30 and 60, and now?", "Who is around now that the illness has changed things, and who is missed."],
-    valued: ["Feeling useful and valued", "With whom do you feel useful and valuable, and why?", "Where a person still gives to others, as in Elena’s story."],
-    decisions: ["Who you consult for decisions", "For day-to-day, financial, health and social decisions: do you decide yourself, or with whom?", "Which decisions the person wants to keep making, at home and about their care."],
-    age: ["Choosing an age", "Instead of your current age, which age would you choose to go to, and why? In our study, 23 of 24 people chose a younger age.", "How a person sees themselves now, and what they miss."],
-    wishes: ["Three wishes", "If a genie gave you three wishes, what would you ask for, and why?", "What matters most, asked lightly."]
-  };
-  function page(key, withAdapt) {
-    var p = PAGES[key];
-    var f = el("figure");
-    var a = el("a", { href: "images/probe/spread-" + key + ".jpg", target: "_blank", rel: "noopener" });
-    a.appendChild(el("img", { "class": "spread", src: "images/probe/spread-" + key + ".jpg", alt: "Booklet page: " + p[0] }));
-    f.appendChild(a);
-    var c = el("figcaption");
-    c.appendChild(el("strong", null, p[0]));
-    c.appendChild(document.createTextNode(p[1]));
-    if (withAdapt) { c.appendChild(el("em", null, "For serious illness: " + p[2])); }
-    f.appendChild(c);
-    return f;
-  }
-  var strip = document.getElementById("strip");
-  ["checkin", "valued", "decisions"].forEach(function (k) { strip.appendChild(page(k, false)); });
-  var gallery = document.getElementById("gallery");
-  ["checkin", "connections", "valued", "decisions", "age", "wishes"].forEach(function (k) { gallery.appendChild(page(k, true)); });
-
-  var findings = document.getElementById("findings");
-  ["All 24 participants returned completed booklets, and most took part fully. The small, portable booklet made it easy to keep going, even while travelling.",
-   "People wrote in the language they were comfortable with, even when it differed from the language of their booklet.",
-   "People took part at the level that suited them. One participant who could not write after an injury answered with the tick boxes.",
-   "Prompts were kept low in emotional intensity, and any activity could be skipped. One participant shared things he had not told anyone in years. Another asked for a second booklet to keep.",
-   "In follow-up interviews, participants turned back to their booklets and read their reflections aloud. The booklet became a starting point for conversation."].forEach(function (t, i) {
-    var r = el("div", { "class": "finding" });
-    r.appendChild(el("div", { "class": "num" }, String(i + 1)));
-    r.appendChild(el("div", { "class": "body", style: "margin: 0" }, t));
-    findings.appendChild(r);
   });
 
   show(location.hash.slice(1) || "overview");
